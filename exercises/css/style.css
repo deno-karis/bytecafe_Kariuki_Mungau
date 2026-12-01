@@ -1,0 +1,323 @@
+ 
+/* =====================================================================
+   The Byte Café – Team stylesheet
+   Team members (Driver / Navigator):
+     1. ______________________   2. ______________________
+   ===================================================================== */
+
+/* ---------- PART 4: Custom properties (colours, radius) ---------- */
+
+/* WHY: Variables make it easy to reuse and maintain the café's colours. */
+:root {
+  --brown: #6b3e26;
+  --dark-brown: #3e2418;
+  --cream: #fff8ed;
+  --orange: #d98236;
+  --white: #ffffff;
+  --text: #333333;
+  --light-brown: #ead8c5;
+  --radius: 10px;
+}
+
+/* ---------- PART 5: Box model reset ---------- */
+
+/* WHY: Makes element sizing predictable and removes unwanted default spacing. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+
+/* WHY: Gives the entire website a consistent font and background colour. */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* WHY: Makes headings stand out using the café's main brown colour. */
+h1, h2, h3 {
+  color: var(--dark-brown);
+  margin-bottom: 15px;
+}
+
+/* WHY: Gives links a consistent colour and removes default underlines. */
+a {
+  color: var(--brown);
+  text-decoration: none;
+}
+
+/* WHY: Makes links easier to identify when users hover over them. */
+a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
+/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+
+/* WHY: Keeps the header visible while scrolling and aligns its contents. */
+header {
+  background-color: var(--brown);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* WHY: Makes the café name visible against the dark header. */
+header h1 {
+  color: var(--white);
+  margin: 0;
+}
+
+/* ---------- PART 6 & 7: Navigation list ---------- */
+
+/* WHY: Arranges navigation links horizontally using Flexbox. */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+/* WHY: Makes navigation links readable against the brown background. */
+nav a {
+  color: var(--white);
+  font-weight: bold;
+}
+
+/* WHY: Highlights navigation links when the user hovers over them. */
+nav a:hover {
+  color: var(--orange);
+}
+
+/* ---------- Hero & buttons ---------- */
+
+/* WHY: Creates an attractive welcome section with centered content. */
+.hero {
+  background-color: var(--light-brown);
+  text-align: center;
+  padding: 80px 20px;
+}
+
+/* WHY: Makes the main hero heading large and noticeable. */
+.hero h2 {
+  font-size: 2.5rem;
+}
+
+/* WHY: Styles buttons to match the café's colour scheme. */
+button,
+.btn {
+  display: inline-block;
+  background-color: var(--brown);
+  color: var(--white);
+  padding: 12px 25px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+/* WHY: Provides visual feedback when users hover over buttons. */
+button:hover,
+.btn:hover {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+/* ---------- Main sections ---------- */
+
+/* WHY: Restricts section width and centers content on the page. */
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* WHY: Adds spacing between different website sections. */
+section {
+  margin-bottom: 45px;
+}
+
+/* ---------- PART 8: Cards (grid) ---------- */
+
+/* WHY: Displays café cards in a responsive grid layout. */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+/* WHY: Gives each card a clean background and separates it visually. */
+.card {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+/* WHY: Ensures card images fit neatly inside their containers. */
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ---------- PART 5 & 9: Card box model + badge ---------- */
+
+/* WHY: Adds consistent spacing inside cards. */
+.card h3,
+.card p {
+  margin-top: 10px;
+}
+
+/* WHY: Creates a noticeable badge for popular or special items. */
+.badge {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ---------- PART 6: Menu table ---------- */
+
+/* WHY: Makes the menu table fill its container neatly. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+}
+
+/* WHY: Adds borders and spacing to make table information readable. */
+th,
+td {
+  border: 1px solid var(--light-brown);
+  padding: 12px;
+  text-align: left;
+}
+
+/* WHY: Highlights the table headings using the café's main colour. */
+th {
+  background-color: var(--brown);
+  color: var(--white);
+}
+
+/* WHY: Adds a subtle background when users scan table rows. */
+tbody tr:nth-child(even) {
+  background-color: var(--cream);
+}
+
+/* ---------- PART 6: Lists ---------- */
+
+/* WHY: Adds indentation so list items are easy to distinguish. */
+main ul,
+main ol {
+  padding-left: 25px;
+  margin-bottom: 15px;
+}
+
+/* WHY: Adds spacing between list items for better readability. */
+main li {
+  margin-bottom: 8px;
+}
+
+/* ---------- PART 8: Booking form (grid) ---------- */
+
+/* WHY: Arranges booking form fields into two responsive columns. */
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  background-color: var(--white);
+  padding: 25px;
+  border-radius: var(--radius);
+}
+
+/* WHY: Makes form labels clear and easy to associate with inputs. */
+.booking-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* WHY: Makes form controls fill their available grid space. */
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--light-brown);
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+/* WHY: Allows the submit button to occupy the full form width. */
+.booking-form button {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Footer ---------- */
+
+/* WHY: Creates a dark footer that visually separates it from the page. */
+footer {
+  background-color: var(--dark-brown);
+  color: var(--white);
+  text-align: center;
+  padding: 25px;
+}
+
+/* WHY: Keeps footer links visible against the dark background. */
+footer a {
+  color: var(--orange);
+}
+
+/* ---------- PART 10: Responsive design ---------- */
+
+/* WHY: Adjusts layouts for smaller screens such as mobile phones. */
+@media (max-width: 640px) {
+
+  /* WHY: Stacks header elements vertically on small screens. */
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* WHY: Allows navigation links to wrap on narrow screens. */
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* WHY: Reduces hero heading size to fit mobile screens. */
+  .hero h2 {
+    font-size: 1.8rem;
+  }
+
+  /* WHY: Changes the booking form to one column on mobile. */
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* WHY: Prevents tables from overflowing narrow screens. */
+  table {
+    font-size: 14px;
+  }
+
+  /* WHY: Reduces section spacing to use mobile screen space efficiently. */
+  main {
+    padding: 25px 15px;
+  }
+}

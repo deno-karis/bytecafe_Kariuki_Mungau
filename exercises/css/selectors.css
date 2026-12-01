@@ -1,0 +1,69 @@
+ /* S1 All paragraphs (type selector) */
+p {
+    background-color: yellow;
+}
+
+/* S2 Only elements with class "intro" */
+.intro {
+    background-color: rgb(19, 248, 11);
+}
+
+/* S3 Elements with BOTH classes intro and highlight */
+.intro.highlight {
+    background-color: yellow;
+}
+
+/* S4 Only paragraph P6 (id selector) */
+#P6 {
+    background-color: yellow;
+}
+
+/* S5 Only the <li> with class "highlight" */
+li.highlight {
+    background-color: yellow;
+}
+
+/* S6 Only the NESTED list item L3a */
+li li {
+    background-color: rgba(14, 197, 69, 0.507);
+}
+
+/* S7 Paragraph immediately after an <h2> */
+h2 + p {
+    background-color: yellow;
+}
+
+/* S8 Every paragraph after an <h2> at the same level */
+h2 ~ p {
+    background-color: rgb(207, 17, 33);
+}
+
+/* S9 Links whose href starts with "https" */
+a[href^="https"] {
+    background-color: yellow;
+}
+
+/* S10 Links whose href ends with ".pdf" */
+a[href$=".pdf"] {
+    background-color: yellow;
+}
+
+/* S11 Only the email input */
+input[type="email"] {
+    background-color: yellow;
+}
+
+/* S12 Only disabled inputs */
+input:disabled {
+    background-color: rgb(223, 138, 12);
+}
+
+/* S13 First list item in every list */
+li:first-child {
+    background-color: rgb(10, 184, 190);
+}
+
+/* S14 Both h2 headings AND paragraph P6 */
+h2, #P6 {
+    background-color: rgb(0, 255, 0);
+}
